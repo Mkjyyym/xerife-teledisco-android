@@ -1,5 +1,6 @@
 package tech.xerife.teledisco.tdlib
 
+import dagger.hilt.android.qualifiers.ApplicationContext
 import android.content.Context
 import android.os.Build
 import kotlinx.coroutines.CompletableDeferred
@@ -22,6 +23,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.drinkless.tdlib.Client
 import org.drinkless.tdlib.TdApi
 import tech.xerife.teledisco.security.EncryptedCredentialsStore
+import tech.xerife.teledisco.security.StoredCredentials
 import java.util.concurrent.atomic.AtomicBoolean
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -69,7 +71,7 @@ sealed interface AuthState {
  */
 @Singleton
 class TdLibClientManager @Inject constructor(
-    private val context: Context,
+    @ApplicationContext private val context: Context,
     private val credentialsStore: EncryptedCredentialsStore,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -145,7 +147,7 @@ class TdLibClientManager @Inject constructor(
      * Sends a TDLib function and suspends until its correlated response arrives.
      * Errors (including 429 FLOOD_WAIT_X) are thrown as [TdException].
      */
-    suspend fun sendAwait(function: TdApi.Function): TdApi.Object = withContext(Dispatchers.IO) {
+    suspend fun sendAwait(function: TdApi.Function<*>): TdApi.Object = withContext(Dispatchers.IO) {
         val active = client ?: throw TdException(0, "TDLib client is not running")
         val deferred = CompletableDeferred<TdApi.Object>()
         active.send(function, { obj: TdApi.Object -> deferred.complete(obj) }, null)
@@ -173,13 +175,6 @@ class TdLibClientManager @Inject constructor(
                     sendSetTdlibParameters(credentials)
                 }
             }
-            is TdApi.AuthorizationStateWaitEncryptionKey -> {
-                _authState.value = AuthState.PreparingDatabase
-                scope.launch {
-                    runCatching { sendAwait(TdApi.CheckDatabaseEncryptionKey(ByteArray(0))) }
-                        .onFailure { fail(it) }
-                }
-            }
             is TdApi.AuthorizationStateWaitPhoneNumber -> {
                 val phone = pendingCredentials?.phone ?: credentialsStore.loadPhone()
                 if (phone.isNullOrBlank()) {
@@ -195,7 +190,7 @@ class TdLibClientManager @Inject constructor(
                 }
             }
             is TdApi.AuthorizationStateWaitCode -> {
-                _authState.value = AuthState.WaitCode(codeTypeHint(state.type))
+                _authState.value = AuthState.WaitCode(codeTypeHint(state.codeInfo.type))
             }
             is TdApi.AuthorizationStateWaitPassword -> {
                 _authState.value = AuthState.WaitPassword(
@@ -233,31 +228,24 @@ class TdLibClientManager @Inject constructor(
 
     private fun buildSetTdlibParameters(credentials: StoredCredentials): TdApi.SetTdlibParameters =
         TdApi.SetTdlibParameters(
-            useTestDc = false,
-            databaseDirectory = context.getDir("tdlib_db", Context.MODE_PRIVATE).absolutePath,
-            filesDirectory = context.getDir("tdlib_files", Context.MODE_PRIVATE).absolutePath,
-            databaseEncryptionKey = ByteArray(0),
-            useFileDatabase = true,
-            useChatDatabase = true,
-            useMessageDatabase = true,
-            useSecretChats = false,
-            apiId = credentials.apiId,
-            apiHash = credentials.apiHash,
-            systemLanguageCode = "ar",
-            deviceModel = Build.MODEL ?: "Android",
-            systemVersion = "Android ${Build.VERSION.RELEASE}",
-            applicationVersion = "1.0.0",
-            enableStorageOptimizer = true,
-            ignoreFileNames = false,
+            false,
+            context.getDir("tdlib_db", Context.MODE_PRIVATE).absolutePath,
+            context.getDir("tdlib_files", Context.MODE_PRIVATE).absolutePath,
+            ByteArray(0),
+            true,
+            true,
+            true,
+            false,
+            credentials.apiId,
+            credentials.apiHash,
+            "ar",
+            Build.MODEL ?: "Android",
+            "Android ${Build.VERSION.RELEASE}",
+            "1.0.0",
         )
 
     private fun authPhoneSettings(): TdApi.PhoneNumberAuthenticationSettings =
-        TdApi.PhoneNumberAuthenticationSettings(
-            allowFlashCall = false,
-            allowMissedCall = false,
-            isCurrentPhoneNumber = false,
-            allowSmsRetrieverApi = false,
-        )
+        TdApi.PhoneNumberAuthenticationSettings(false, false, false, false, false, null, emptyArray())
 
     private fun codeTypeHint(type: TdApi.AuthenticationCodeType?): String? = when (type) {
         is TdApi.AuthenticationCodeTypeTelegramMessage -> "رمز تيليجرام"
@@ -306,7 +294,7 @@ class TdLibClientManager @Inject constructor(
     /** Resends the login code. */
     fun resendCode() {
         scope.launch {
-            runCatching { sendAwait(TdApi.ResendAuthenticationCode(authPhoneSettings())) }
+            runCatching { sendAwait(TdApi.ResendAuthenticationCode(TdApi.ResendCodeReasonUserRequest())) }
                 .onFailure { fail(it) }
         }
     }
@@ -340,12 +328,7 @@ class TdLibClientManager @Inject constructor(
     suspend fun createPrivateChannel(title: String, description: String): TdApi.Chat =
         withContext(Dispatchers.IO) {
             sendAwait(
-                TdApi.CreateNewSupergroupChat(
-                    title = title,
-                    isChannel = true,
-                    description = description,
-                    forImport = false,
-                ),
+                TdApi.CreateNewSupergroupChat(title, false, true, description, null, 0, false),
             ) as TdApi.Chat
         }
 
@@ -353,13 +336,7 @@ class TdLibClientManager @Inject constructor(
     suspend fun getChatHistory(chatId: Long, fromMessageId: Long, limit: Int): List<TdApi.Message> =
         withContext(Dispatchers.IO) {
             val response = sendAwait(
-                TdApi.GetChatHistory(
-                    chatId = chatId,
-                    fromMessageId = fromMessageId,
-                    offset = 0,
-                    limit = limit,
-                    onlyLocal = false,
-                ),
+                TdApi.GetChatHistory(chatId, fromMessageId, 0, limit, false),
             )
             (response as? TdApi.Messages)?.messages?.toList() ?: emptyList()
         }
@@ -367,7 +344,7 @@ class TdLibClientManager @Inject constructor(
     /** Fetches a single message (used to resolve chunk file ids). */
     suspend fun getMessage(chatId: Long, messageId: Long): TdApi.Message =
         withContext(Dispatchers.IO) {
-            sendAwait(TdApi.GetMessage(chatId = chatId, messageId = messageId)) as TdApi.Message
+            sendAwait(TdApi.GetMessage(chatId, messageId)) as TdApi.Message
         }
 
     /** Uploads a local file to a chat as a document and returns the sent message. */
@@ -375,16 +352,19 @@ class TdLibClientManager @Inject constructor(
         withContext(Dispatchers.IO) {
             sendAwait(
                 TdApi.SendMessage(
-                    chatId = chatId,
-                    messageThreadId = 0L,
-                    replyToMessageId = 0L,
-                    options = TdApi.SendMessageOptions(disableNotification = true, fromBackground = true),
-                    replyMarkup = null,
-                    inputMessageContent = TdApi.InputMessageDocument(
-                        document = TdApi.InputFileLocal(path = path),
-                        thumbnail = null,
-                        disableContentDetection = true,
-                        caption = TdApi.FormattedText(text = caption, entities = emptyArray()),
+                    chatId,
+                    null,
+                    null,
+                    TdApi.MessageSendOptions().apply {
+                        disableNotification = true
+                        fromBackground = true
+                    },
+                    null,
+                    TdApi.InputMessageDocument(
+                        TdApi.InputFileLocal(path),
+                        null,
+                        true,
+                        TdApi.FormattedText(caption, emptyArray()),
                     ),
                 ),
             ) as TdApi.Message
@@ -395,11 +375,7 @@ class TdLibClientManager @Inject constructor(
         if (messageIds.isEmpty()) return
         withContext(Dispatchers.IO) {
             sendAwait(
-                TdApi.DeleteMessages(
-                    chatId = chatId,
-                    messageIds = messageIds.toLongArray(),
-                    revoke = revoke,
-                ),
+                TdApi.DeleteMessages(chatId, messageIds.toLongArray(), revoke),
             )
         }
     }
@@ -436,8 +412,8 @@ class TdLibClientManager @Inject constructor(
     /** Reads a (1024-aligned) block of a remote file into memory. */
     suspend fun readFilePart(fileId: Int, offset: Long, count: Long): ByteArray =
         withContext(Dispatchers.IO) {
-            val response = sendAwait(TdApi.ReadFilePart(fileId = fileId, offset = offset, count = count))
-            (response as TdApi.Bytes).data
+            val response = sendAwait(TdApi.ReadFilePart(fileId, offset, count))
+            (response as TdApi.Data).data
         }
 
     companion object {

@@ -64,7 +64,7 @@ fun parseMessage(message: TdApi.Message): ParsedMessage {
                 mimeType = document.mimeType.ifBlank { "application/octet-stream" },
                 sizeBytes = document.document.asRef().sizeBytes,
                 fileRef = document.document.asRef(),
-                thumbnailFileId = document.thumbnail?.photo?.id ?: 0,
+                thumbnailFileId = document.thumbnail?.file?.id ?: 0,
                 captionText = caption ?: "",
             )
         }
@@ -94,7 +94,7 @@ fun parseMessage(message: TdApi.Message): ParsedMessage {
                 mimeType = video.mimeType.ifBlank { "video/mp4" },
                 sizeBytes = video.video.asRef().sizeBytes,
                 fileRef = video.video.asRef(),
-                thumbnailFileId = video.thumbnail?.photo?.id ?: 0,
+                thumbnailFileId = video.thumbnail?.file?.id ?: 0,
                 captionText = caption ?: "",
             )
         }
@@ -111,7 +111,7 @@ fun parseMessage(message: TdApi.Message): ParsedMessage {
                 mimeType = audio.mimeType.ifBlank { "audio/mpeg" },
                 sizeBytes = audio.audio.asRef().sizeBytes,
                 fileRef = audio.audio.asRef(),
-                thumbnailFileId = audio.albumCoverThumbnail?.photo?.id ?: 0,
+                thumbnailFileId = audio.albumCoverThumbnail?.file?.id ?: 0,
                 captionText = caption ?: "",
             )
         }
