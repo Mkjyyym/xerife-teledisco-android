@@ -72,9 +72,10 @@ class AuthViewModel @Inject constructor(
         _errorMessage.value = null
         val hash = apiHash.trim().lowercase()
         val phone = dialCode + digits
+        val validApiId = apiId ?: return
         viewModelScope.launch {
-            credentialsStore.saveCredentials(apiId, hash, phone)
-            tdManager.provideCredentials(apiId, hash, phone)
+            credentialsStore.saveCredentials(validApiId, hash, phone)
+            tdManager.provideCredentials(validApiId, hash, phone)
         }
     }
 
@@ -121,5 +122,4 @@ class AuthViewModel @Inject constructor(
 
 /** Convenience annotation holder for error resource ids. */
 @Retention(AnnotationRetention.SOURCE)
-@StringRes
 annotation class AuthErrorRes

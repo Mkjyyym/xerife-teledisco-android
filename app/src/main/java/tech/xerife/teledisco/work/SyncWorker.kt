@@ -3,6 +3,7 @@ package tech.xerife.teledisco.work
 import android.app.Notification
 import android.app.PendingIntent
 import android.content.Context
+import android.content.pm.ServiceInfo
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -58,7 +59,7 @@ class SyncWorker @AssistedInject constructor(
             applicationContext.getString(R.string.sync_notification_title),
             applicationContext.getString(R.string.sync_notification_text),
         )
-        return ForegroundInfo(NOTIFICATION_ID, notification, FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        return ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
     }
 
     private fun buildNotification(title: String, text: String): Notification {

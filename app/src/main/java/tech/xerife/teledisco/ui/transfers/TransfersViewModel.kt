@@ -35,7 +35,7 @@ class TransfersViewModel @Inject constructor(
     )
 
     /** Aggregate live summary rendered inside the big header ring. */
-    val summary: StateFlow<Summary> = combine(transferBus.transfers) { list -> list }
+    val summary: StateFlow<Summary> = transferBus.transfers
         .map { list ->
             val active = list.filter { it.state in TransferBus.ACTIVE_STATES }
             val totalBytes = active.sumOf { it.totalBytes }
