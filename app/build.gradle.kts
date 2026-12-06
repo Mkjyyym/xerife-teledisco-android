@@ -17,8 +17,8 @@ android {
         applicationId = "tech.xerife.teledisco"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -26,8 +26,15 @@ android {
         }
 
         // TDLib ships native libraries inside its AAR: keep only the ABIs we support.
+        // Passing -PabiFilter=arm64-v8a produces a single-ABI build, which is roughly
+        // half the size and is what the release assets ship.
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            val abiFilter = (project.findProperty("abiFilter") as String?)?.trim().orEmpty()
+            abiFilters += if (abiFilter.isEmpty()) {
+                listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            } else {
+                listOf(abiFilter)
+            }
         }
     }
 
