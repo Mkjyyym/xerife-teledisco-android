@@ -26,6 +26,7 @@ import tech.xerife.teledisco.engine.CacheManager
 import tech.xerife.teledisco.engine.TransferBus
 import tech.xerife.teledisco.engine.TransferEngine
 import tech.xerife.teledisco.security.EncryptedCredentialsStore
+import tech.xerife.teledisco.tdlib.AuthState
 import tech.xerife.teledisco.tdlib.MessageKind
 import tech.xerife.teledisco.tdlib.ParsedMessage
 import tech.xerife.teledisco.tdlib.TdException
@@ -84,8 +85,19 @@ class TeleDiscoRepository @Inject constructor(
         reschedulePeriodicSync()
     }
 
+    /**
+     * Runs whenever Telegram reports an authorized session. The root folder maps to the
+     * signed-in user's Saved Messages chat, so it can only be created after login.
+     */
+    suspend fun onAuthorized() = withContext(Dispatchers.IO) {
+        ensureRootFolder()
+    }
+
     private suspend fun ensureRootFolder() {
         if (folderDao.getRoot() != null) return
+        // Needs the signed-in user's id; without an authorized session this is skipped and
+        // retried from onAuthorized() once login completes.
+        if (tdManager.authState.value !is AuthState.Ready) return
         val meId = tdManager.getMeId()
         val existing = folderDao.getAll().firstOrNull { it.chatId == meId }
         if (existing == null) {
