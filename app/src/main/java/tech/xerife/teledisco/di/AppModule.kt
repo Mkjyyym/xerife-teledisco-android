@@ -39,6 +39,7 @@ object AppModule {
 
     @Provides
     @Singleton
+    @ApplicationScope
     fun provideApplicationScope(): CoroutineScope =
         CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
