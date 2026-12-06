@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sheriff-style cloud badge: outer shield -->
+    <path
+        android:fillColor="#FFE9A8"
+        android:pathData="M54,24 L74,32 L74,54 C74,68 64,78 54,84 C44,78 34,68 34,54 L34,32 Z" />
+    <!-- Inner shield accent -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M54,29 L69,35 L69,54 C69,65 61,73 54,78 C47,73 39,65 39,54 L39,35 Z" />
+    <!-- Cloud / disk glyph -->
+    <path
+        android:fillColor="#FFE9A8"
+        android:pathData="M46,54 C44.9,54 44,54.9 44,56 C44,57.1 44.9,58 46,58 L46,54 Z M62,58 L63,58 C65.2,58 67,56.2 67,54 C67,51.8 65.2,50 63,50 C62.7,50 62.4,50 62.2,50.1 C61.5,47.7 59.3,46 56.7,46 C53.5,46 51,48.6 51,51.8 C51,52 51,52.2 51,52.4 C50.4,52.1 49.7,52 49,52 C46.8,52 45,53.8 45,56 C45,58.2 46.8,60 49,60 L62,60 Z M46,58 C44.9,58 44,57.1 44,56 C44,54.9 44.9,54 46,54 C46.3,54 46.6,54.1 46.8,54.2 C47.4,52.9 48.7,52 50.2,52 C50.4,51.6 50.7,51.2 51,50.9 C50.8,51.1 50.6,51.4 50.5,51.7 Z" />
+    <!-- Star on top -->
+    <path
+        android:fillColor="#0E7C7B"
+        android:pathData="M54,36 L55.8,41.2 L61,42 L57,45.6 L58,51 L54,48.2 L50,51 L51,45.6 L47,42 L52.2,41.2 Z" />
+</vector>

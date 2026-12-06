@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- التطبيق -->
+    <string name="app_name">Xerife TeleDisco</string>
+
+    <!-- شريط التنقل -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_explorer">المستكشف</string>
+    <string name="nav_transfers">التحويلات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- عام -->
+    <string name="ok">حسناً</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="delete">حذف</string>
+    <string name="confirm">تأكيد</string>
+    <string name="edit">تعديل</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="close">إغلاق</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ</string>
+    <string name="search">بحث</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="error_unknown">حدث خطأ غير متوقع</string>
+    <string name="dismiss">تجاهل</string>
+    <string name="done">تم</string>
+    <string name="back">رجوع</string>
+    <string name="next">التالي</string>
+    <string name="unit_bytes">بايت</string>
+    <string name="unit_kb">ك.ب</string>
+    <string name="unit_mb">م.ب</string>
+    <string name="unit_gb">ج.ب</string>
+    <string name="unit_tb">ت.ب</string>
+
+    <!-- معالج تسجيل الدخول -->
+    <string name="auth_wizard_title">مرحباً بك في Xerife TeleDisco</string>
+    <string name="auth_wizard_subtitle">حوّل حساب تيليجرام إلى قرص تخزين سحابي غير محدود على هاتفك</string>
+    <string name="auth_step_credentials">بيانات API ورقم الهاتف</string>
+    <string name="auth_step_code">رمز التحقق</string>
+    <string name="auth_step_password">كلمة المرور الثنائية</string>
+    <string name="auth_api_id_label">API ID</string>
+    <string name="auth_api_id_hint">أدخل App api_id (أرقام فقط)</string>
+    <string name="auth_api_hash_label">API Hash</string>
+    <string name="auth_api_hash_hint">أدخل App api_hash (32 حرفاً سداسياً عشرياً)</string>
+    <string name="auth_phone_label">رقم الهاتف الدولي</string>
+    <string name="auth_phone_hint">رقم الهاتف بدون رمز الدولة</string>
+    <string name="auth_helper_title">كيف تحصل على API ID و API Hash؟</string>
+    <string name="auth_helper_step1">افتح موقع my.telegram.org في المتصفح.</string>
+    <string name="auth_helper_step2">سجّل الدخول برقم هاتفك مع رمز الدولة، ثم أدخل رمز التأكيد المرسل إلى تيليجرام.</string>
+    <string name="auth_helper_step3">اختر API development tools من القائمة.</string>
+    <string name="auth_helper_step4">أنشئ تطبيقاً جديداً ثم انسخ القيمتين App api_id و App api_hash وأدخلهما هنا.</string>
+    <string name="auth_send_code">إرسال الرمز ومتابعة</string>
+    <string name="auth_code_title">أدخل رمز التحقق</string>
+    <string name="auth_code_subtitle">أرسلنا رمزاً من 5 أرقام إلى حسابك على تيليجرام</string>
+    <string name="auth_code_hint">الرمز المرسل</string>
+    <string name="auth_verify">تحقق ودخول</string>
+    <string name="auth_resend_in">إعادة الإرسال بعد %1$s</string>
+    <string name="auth_resend_now">إعادة إرسال الرمز الآن</string>
+    <string name="auth_password_title">التحقق بخطوتين</string>
+    <string name="auth_password_subtitle">حسابك محمي بكلمة مرور ثنائية، أدخلها للمتابعة</string>
+    <string name="auth_password_hint_label">تلميح كلمة المرور: %1$s</string>
+    <string name="auth_password_hint_empty">لا يوجد تلميح لكلمة المرور</string>
+    <string name="auth_password_show">إظهار كلمة المرور</string>
+    <string name="auth_password_hide">إخفاء كلمة المرور</string>
+    <string name="auth_login">تسجيل الدخول</string>
+    <string name="auth_error_invalid_api_id">API ID يجب أن يكون رقماً صحيحاً</string>
+    <string name="auth_error_invalid_api_hash">API Hash يجب أن يكون 32 حرفاً سداسياً عشرياً (0-9 و a-f)</string>
+    <string name="auth_error_invalid_phone">أدخل رقم هاتف دولياً صحيحاً</string>
+    <string name="auth_error_generic">فشل الاتصال بـ Telegram، تحقق من البيانات والاتصال</string>
+    <string name="auth_connecting">جارٍ الاتصال بخوادم Telegram…</string>
+    <string name="auth_select_country">اختر رمز الدولة</string>
+    <string name="auth_search_country">ابحث عن الدولة أو الرمز</string>
+    <string name="auth_preparing">جارٍ تحضير التخزين المشفر…</string>
+    <string name="auth_saved_session">تم العثور على بيانات محفوظة مشفّرة، جارٍ استئناف الجلسة…</string>
+    <string name="auth_credentials_encrypted_notice">تُحفظ بياناتك مشفّرة محلياً بمفتاح Android Keystore ولا تُرسل لأي جهة أخرى.</string>
+
+    <!-- الرئيسية -->
+    <string name="dashboard_title">Xerife TeleDisco</string>
+    <string name="dashboard_welcome">قرصك السحابي غير محدود عبر Telegram</string>
+    <string name="dashboard_storage_total">المساحة الكلية</string>
+    <string name="dashboard_storage_unlimited">غير محدودة</string>
+    <string name="dashboard_files_count">%1$s ملفاً</string>
+    <string name="dashboard_folders_count">%1$d مجلدات افتراضية</string>
+    <string name="dashboard_channels_count">%1$d قناة Telegram مرتبطة</string>
+    <string name="dashboard_cache_usage">استخدام ذاكرة التخزين المؤقت</string>
+    <string name="dashboard_cache_details">%1$s من %2$s</string>
+    <string name="quick_upload_file">رفع ملف</string>
+    <string name="quick_new_folder">مجلد افتراضي جديد</string>
+    <string name="quick_sync_now">مزامنة الآن</string>
+    <string name="dashboard_recent_files">أحدث الملفات</string>
+    <string name="dashboard_recent_empty">لا توجد ملفات بعد — ابدأ برفع أول ملف</string>
+    <string name="dashboard_sync_never">لم تتم أي مزامنة بعد</string>
+    <string name="dashboard_sync_last">آخر مزامنة: %1$s</string>
+    <string name="dashboard_active_transfers">التحويلات الجارية</string>
+    <string name="dashboard_active_transfers_none">لا توجد تحويلات نشطة الآن</string>
+    <string name="dashboard_sync_running">جارٍ المزامنة…</string>
+
+    <!-- المستكشف -->
+    <string name="explorer_title">مستكشف TeleDisco</string>
+    <string name="explorer_search_hint">ابحث عن ملف بالاسم…</string>
+    <string name="explorer_view_grid">عرض شبكي</string>
+    <string name="explorer_view_list">عرض قائمة</string>
+    <string name="explorer_empty">المجلد فارغ</string>
+    <string name="explorer_empty_hint">ارفع ملفات من الزر أعلى الشاشة أو اسحبها من تطبيقات الملفات عبر «TeleDisco» في المستندات</string>
+    <string name="explorer_badge_video">فيديو</string>
+    <string name="explorer_badge_image">صورة</string>
+    <string name="explorer_badge_audio">صوت</string>
+    <string name="explorer_badge_document">مستند</string>
+    <string name="explorer_badge_archive">أرشيف</string>
+    <string name="explorer_badge_program">برنامج</string>
+    <string name="explorer_badge_other">ملف</string>
+    <string name="explorer_chunked_parts">مقسّم إلى %1$d أجزاء</string>
+    <string name="explorer_single_file">ملف مفرد</string>
+    <string name="explorer_play">تشغيل</string>
+    <string name="explorer_download">تنزيل</string>
+    <string name="explorer_delete_confirm_title">حذف الملف؟</string>
+    <string name="explorer_delete_confirm_body">سيُحذف «%1$s» نهائياً من قناة Telegram الخاصة بك. لا يمكن التراجع.</string>
+    <string name="explorer_rename">إعادة تسمية</string>
+    <string name="explorer_move_to">نقل إلى مجلد…</string>
+    <string name="explorer_new_folder_title">مجلد افتراضي جديد</string>
+    <string name="explorer_new_folder_name">اسم المجلد</string>
+    <string name="explorer_new_folder_hint">سيُنشأ تلقائياً من قناة خاصة تحمل نفس الاسم في حسابك على Telegram</string>
+    <string name="explorer_folder_created">تم إنشاء المجلد والقناة الخاصة</string>
+    <string name="explorer_folder_create_error">تعذّر إنشاء القناة، حاول مجدداً</string>
+    <string name="explorer_refreshing">جارٍ التحديث…</string>
+    <string name="explorer_all_folders">كل المجلدات</string>
+    <string name="explorer_pick_folder">اختر المجلد</string>
+    <string name="explorer_no_folder">لا توجد مجلدات بعد</string>
+    <string name="explorer_move_done">تم نقل الملف بنجاح</string>
+
+    <!-- التحويلات -->
+    <string name="transfers_title">مركز التحويلات</string>
+    <string name="transfers_empty">لا توجد تحويلات</string>
+    <string name="transfers_empty_hint">عند رفع أو تنزيل أي ملف ستظهر هنا مع سرعة النقل وحالة الأجزاء مباشرة</string>
+    <string name="transfers_upload">رفع</string>
+    <string name="transfers_download">تنزيل</string>
+    <string name="transfers_state_running">جارٍ النقل</string>
+    <string name="transfers_state_paused">متوقف مؤقتاً</string>
+    <string name="transfers_state_queued">في قائمة الانتظار</string>
+    <string name="transfers_state_completed">مكتمل</string>
+    <string name="transfers_state_failed">فشل</string>
+    <string name="transfers_state_canceled">ملغى</string>
+    <string name="transfers_state_syncing">مزامنة</string>
+    <string name="transfers_speed">%1$s/ث</string>
+    <string name="transfers_chunk_progress">الجزء %1$d من %2$d</string>
+    <string name="transfers_eta">يتبقى %1$s</string>
+    <string name="transfers_pause">إيقاف مؤقت</string>
+    <string name="transfers_resume">متابعة</string>
+    <string name="transfers_cancel">إلغاء التحويل</string>
+    <string name="transfers_clear_finished">مسح المكتملة</string>
+    <string name="transfers_notification_channel">التحويلات الجارية</string>
+    <string name="transfers_notification_channel_desc">يظهر تقدم رفع وتنزيل الملفات من وإلى Telegram</string>
+    <string name="transfers_foreground_title">TeleDisco يعمل الآن</string>
+    <string name="transfers_foreground_running">%1$d تحويلات جارية • %2$s/ث</string>
+    <string name="transfers_foreground_idle">في انتظار مهام النقل…</string>
+    <string name="transfers_pause_all">إيقاف الكل مؤقتاً</string>
+    <string name="transfers_resume_all">متابعة الكل</string>
+
+    <!-- الإعدادات -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_section_credentials">بيانات API المشفّرة</string>
+    <string name="settings_credentials_stored">محفوظة مشفّرة بمفتاح Android Keystore (AES-256-GCM)</string>
+    <string name="settings_credentials_masked">••••••••••••••••</string>
+    <string name="settings_reveal_confirm_title">إظهار البيانات المشفّرة؟</string>
+    <string name="settings_reveal_confirm_body">سيتم فك تشفير API ID و API Hash في الذاكرة للعرض فقط. لا تحتفظ بها خارج التطبيق.</string>
+    <string name="settings_reveal">إظهار البيانات</string>
+    <string name="settings_hide">إخفاء البيانات</string>
+    <string name="settings_edit_credentials">تعديل البيانات</string>
+    <string name="settings_wipe_logout">مسح البيانات وتسجيل الخروج</string>
+    <string name="settings_wipe_confirm_title">مسح كامل وتسجيل خروج؟</string>
+    <string name="settings_wipe_confirm_body">سيتم حذف بيانات API والجلسة المحلية نهائياً. ملفاتك على Telegram لن تتأثر. ستحتاج لإدخال البيانات من جديد.</string>
+    <string name="settings_section_cache">ذاكرة التخزين المؤقت</string>
+    <string name="settings_cache_limit">الحد الأقصى للتخزين المؤقت</string>
+    <string name="settings_cache_in_use">المستخدم حالياً: %1$s</string>
+    <string name="settings_clear_cache">تفريغ الذاكرة الآن</string>
+    <string name="settings_cache_cleared">تم تفريغ الذاكرة المؤقتة</string>
+    <string name="settings_section_sync">المزامنة الخلفية</string>
+    <string name="settings_sync_interval">فاصل المزامنة التلقائية</string>
+    <string name="settings_sync_15m">كل 15 دقيقة</string>
+    <string name="settings_sync_1h">كل ساعة</string>
+    <string name="settings_sync_6h">كل 6 ساعات</string>
+    <string name="settings_sync_manual">يدوي فقط</string>
+    <string name="settings_wifi_only">المزامنة عبر Wi-Fi فقط</string>
+    <string name="settings_wifi_only_hint">عند التفعيل لن تستخدم المزامنة بيانات الهاتف المحمول</string>
+    <string name="settings_section_appearance">المظهر</string>
+    <string name="settings_theme">وضع السمة</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن AMOLED</string>
+    <string name="settings_section_about">حول التطبيق</string>
+    <string name="settings_about_version">الإصدار %1$s</string>
+    <string name="settings_about_body">Xerife TeleDisco للجوال — نسخة أصلية Android من مفهوم تحويل Telegram إلى قرص تخزين غير محدود. كل ملف يُخزَّن في قناة خاصة تحكمها أنت وحدك.</string>
+    <string name="settings_notifications_request">لعرض تقدم التحويلات، اسمح بالإشعارات</string>
+    <string name="settings_saved">تم حفظ الإعدادات</string>
+    <string name="settings_credentials_saved">تم حفظ البيانات وتشفيرها بنجاح</string>
+
+    <!-- الوسائط -->
+    <string name="media_title">مشغل TeleDisco</string>
+    <string name="media_player_error">تعذّر تشغيل هذا الملف، حاول تنزيله أولاً</string>
+    <string name="media_buffering">جارٍ البث من Telegram…</string>
+    <string name="media_close">إغلاق المشغل</string>
+
+    <!-- المزامنة والأعمال الخلفية -->
+    <string name="notification_channel_sync">مزامنة الخلفية</string>
+    <string name="notification_channel_sync_desc">مزامنة ملفاتك من قنوات Telegram بشكل دوري</string>
+    <string name="sync_notification_title">جارٍ مزامنة TeleDisco</string>
+    <string name="sync_notification_text">جارٍ فحص القنوات الخاصة لاستخراج الملفات الجديدة</string>
+    <string name="sync_started">بدأت المزامنة</string>
+    <string name="sync_completed">اكتملت المزامنة: %1$s</string>
+    <string name="sync_new_files_found">%1$d ملفات جديدة تمت فهرستها</string>
+    <string name="sync_no_new_files">لا توجد ملفات جديدة</string>
+    <string name="sync_wifi_only_skip">تم تخطي المزامنة لأن الاتصال ليس Wi-Fi</string>
+    <string name="sync_flood_wait">حد المعدل من Telegram: انتظر %1$d ثانية</string>
+    <string name="upload_worker_title">رفع ملف جديد</string>
+    <string name="upload_waiting_stable">في انتظار استقرار حجم الملف…</string>
+
+    <!-- مزود المستندات -->
+    <string name="provider_root_name">TeleDisco (Telegram Drive)</string>
+    <string name="provider_root_summary">قرصك السحابي غير المحدود عبر حساب Telegram الخاص بك</string>
+    <string name="provider_root_document">TeleDisco Drive</string>
+    <string name="provider_pending_upload">بانتظار الرفع…</string>
+</resources>

@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">Xerife TeleDisco</string>
+
+    <!-- Bottom navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explorer">Explorer</string>
+    <string name="nav_transfers">Transfers</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common -->
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="confirm">Confirm</string>
+    <string name="edit">Edit</string>
+    <string name="retry">Retry</string>
+    <string name="close">Close</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="search">Search</string>
+    <string name="loading">Loading…</string>
+    <string name="error_unknown">An unexpected error occurred</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="done">Done</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="unit_bytes">B</string>
+    <string name="unit_kb">KB</string>
+    <string name="unit_mb">MB</string>
+    <string name="unit_gb">GB</string>
+    <string name="unit_tb">TB</string>
+
+    <!-- Auth wizard -->
+    <string name="auth_wizard_title">Welcome to Xerife TeleDisco</string>
+    <string name="auth_wizard_subtitle">Turn your Telegram account into an unlimited cloud drive on your phone</string>
+    <string name="auth_step_credentials">API credentials &amp; phone number</string>
+    <string name="auth_step_code">Verification code</string>
+    <string name="auth_step_password">Two-factor password</string>
+    <string name="auth_api_id_label">API ID</string>
+    <string name="auth_api_id_hint">Enter App api_id (digits only)</string>
+    <string name="auth_api_hash_label">API Hash</string>
+    <string name="auth_api_hash_hint">Enter App api_hash (32 hex characters)</string>
+    <string name="auth_phone_label">International phone number</string>
+    <string name="auth_phone_hint">Phone number without country code</string>
+    <string name="auth_helper_title">How to get API ID and API Hash?</string>
+    <string name="auth_helper_step1">Open my.telegram.org in your browser.</string>
+    <string name="auth_helper_step2">Sign in with your phone number and enter the confirmation code sent to Telegram.</string>
+    <string name="auth_helper_step3">Choose API development tools from the menu.</string>
+    <string name="auth_helper_step4">Create a new app, then copy App api_id and App api_hash into this screen.</string>
+    <string name="auth_send_code">Send code and continue</string>
+    <string name="auth_code_title">Enter the verification code</string>
+    <string name="auth_code_subtitle">We sent a 5-digit code to your Telegram account</string>
+    <string name="auth_code_hint">Received code</string>
+    <string name="auth_verify">Verify and sign in</string>
+    <string name="auth_resend_in">Resend in %1$s</string>
+    <string name="auth_resend_now">Resend code now</string>
+    <string name="auth_password_title">Two-factor verification</string>
+    <string name="auth_password_subtitle">Your account is protected with a two-factor password, enter it to continue</string>
+    <string name="auth_password_hint_label">Password hint: %1$s</string>
+    <string name="auth_password_hint_empty">No password hint available</string>
+    <string name="auth_password_show">Show password</string>
+    <string name="auth_password_hide">Hide password</string>
+    <string name="auth_login">Sign in</string>
+    <string name="auth_error_invalid_api_id">API ID must be a valid number</string>
+    <string name="auth_error_invalid_api_hash">API Hash must be 32 hexadecimal characters (0-9, a-f)</string>
+    <string name="auth_error_invalid_phone">Enter a valid international phone number</string>
+    <string name="auth_error_generic">Failed to reach Telegram, check your credentials and connection</string>
+    <string name="auth_connecting">Connecting to Telegram servers…</string>
+    <string name="auth_select_country">Choose a country code</string>
+    <string name="auth_search_country">Search country or code</string>
+    <string name="auth_preparing">Preparing encrypted storage…</string>
+    <string name="auth_saved_session">Encrypted credentials found, resuming session…</string>
+    <string name="auth_credentials_encrypted_notice">Your credentials are encrypted on-device with an Android Keystore key and never leave your phone.</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_title">Xerife TeleDisco</string>
+    <string name="dashboard_welcome">Your unlimited drive over Telegram</string>
+    <string name="dashboard_storage_total">Total storage</string>
+    <string name="dashboard_storage_unlimited">Unlimited</string>
+    <string name="dashboard_files_count">%1$s files</string>
+    <string name="dashboard_folders_count">%1$d virtual folders</string>
+    <string name="dashboard_channels_count">%1$d linked Telegram channels</string>
+    <string name="dashboard_cache_usage">Local cache usage</string>
+    <string name="dashboard_cache_details">%1$s of %2$s</string>
+    <string name="quick_upload_file">Upload file</string>
+    <string name="quick_new_folder">New virtual folder</string>
+    <string name="quick_sync_now">Sync now</string>
+    <string name="dashboard_recent_files">Recent files</string>
+    <string name="dashboard_recent_empty">No files yet — upload your first one</string>
+    <string name="dashboard_sync_never">Never synced yet</string>
+    <string name="dashboard_sync_last">Last sync: %1$s</string>
+    <string name="dashboard_active_transfers">Active transfers</string>
+    <string name="dashboard_active_transfers_none">No active transfers right now</string>
+    <string name="dashboard_sync_running">Syncing…</string>
+
+    <!-- Explorer -->
+    <string name="explorer_title">TeleDisco Explorer</string>
+    <string name="explorer_search_hint">Search files by name…</string>
+    <string name="explorer_view_grid">Grid view</string>
+    <string name="explorer_view_list">List view</string>
+    <string name="explorer_empty">This folder is empty</string>
+    <string name="explorer_empty_hint">Upload with the button above, or save files from other apps into the “TeleDisco” location in the system file picker</string>
+    <string name="explorer_badge_video">Video</string>
+    <string name="explorer_badge_image">Image</string>
+    <string name="explorer_badge_audio">Audio</string>
+    <string name="explorer_badge_document">Document</string>
+    <string name="explorer_badge_archive">Archive</string>
+    <string name="explorer_badge_program">Program</string>
+    <string name="explorer_badge_other">File</string>
+    <string name="explorer_chunked_parts">Split into %1$d parts</string>
+    <string name="explorer_single_file">Single file</string>
+    <string name="explorer_play">Play</string>
+    <string name="explorer_download">Download</string>
+    <string name="explorer_delete_confirm_title">Delete file?</string>
+    <string name="explorer_delete_confirm_body">“%1$s” will be permanently deleted from your private Telegram channel. This cannot be undone.</string>
+    <string name="explorer_rename">Rename</string>
+    <string name="explorer_move_to">Move to folder…</string>
+    <string name="explorer_new_folder_title">New virtual folder</string>
+    <string name="explorer_new_folder_name">Folder name</string>
+    <string name="explorer_new_folder_hint">A private Telegram channel with the same name will be created in your account automatically</string>
+    <string name="explorer_folder_created">Folder and private channel created</string>
+    <string name="explorer_folder_create_error">Could not create the channel, try again</string>
+    <string name="explorer_refreshing">Refreshing…</string>
+    <string name="explorer_all_folders">All folders</string>
+    <string name="explorer_pick_folder">Pick a folder</string>
+    <string name="explorer_no_folder">No folders yet</string>
+    <string name="explorer_move_done">File moved successfully</string>
+
+    <!-- Transfers -->
+    <string name="transfers_title">Transfers hub</string>
+    <string name="transfers_empty">No transfers</string>
+    <string name="transfers_empty_hint">Uploads and downloads will appear here with live speed and per-chunk status</string>
+    <string name="transfers_upload">Upload</string>
+    <string name="transfers_download">Download</string>
+    <string name="transfers_state_running">Running</string>
+    <string name="transfers_state_paused">Paused</string>
+    <string name="transfers_state_queued">Queued</string>
+    <string name="transfers_state_completed">Completed</string>
+    <string name="transfers_state_failed">Failed</string>
+    <string name="transfers_state_canceled">Canceled</string>
+    <string name="transfers_state_syncing">Syncing</string>
+    <string name="transfers_speed">%1$s/s</string>
+    <string name="transfers_chunk_progress">Part %1$d of %2$d</string>
+    <string name="transfers_eta">%1$s remaining</string>
+    <string name="transfers_pause">Pause</string>
+    <string name="transfers_resume">Resume</string>
+    <string name="transfers_cancel">Cancel transfer</string>
+    <string name="transfers_clear_finished">Clear finished</string>
+    <string name="transfers_notification_channel">Active transfers</string>
+    <string name="transfers_notification_channel_desc">Shows upload and download progress to and from Telegram</string>
+    <string name="transfers_foreground_title">TeleDisco is running</string>
+    <string name="transfers_foreground_running">%1$d active transfers • %2$s/s</string>
+    <string name="transfers_foreground_idle">Waiting for transfer tasks…</string>
+    <string name="transfers_pause_all">Pause all</string>
+    <string name="transfers_resume_all">Resume all</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_credentials">Encrypted API credentials</string>
+    <string name="settings_credentials_stored">Stored encrypted with an Android Keystore key (AES-256-GCM)</string>
+    <string name="settings_credentials_masked">••••••••••••••••</string>
+    <string name="settings_reveal_confirm_title">Reveal encrypted credentials?</string>
+    <string name="settings_reveal_confirm_body">API ID and API Hash will be decrypted in memory for display only. Do not keep them outside this app.</string>
+    <string name="settings_reveal">Reveal credentials</string>
+    <string name="settings_hide">Hide credentials</string>
+    <string name="settings_edit_credentials">Edit credentials</string>
+    <string name="settings_wipe_logout">Wipe data and sign out</string>
+    <string name="settings_wipe_confirm_title">Wipe everything and sign out?</string>
+    <string name="settings_wipe_confirm_body">API credentials and the local session will be permanently deleted. Your files on Telegram are untouched. You will need to enter credentials again.</string>
+    <string name="settings_section_cache">Local cache</string>
+    <string name="settings_cache_limit">Cache size limit</string>
+    <string name="settings_cache_in_use">Currently in use: %1$s</string>
+    <string name="settings_clear_cache">Clear cache now</string>
+    <string name="settings_cache_cleared">Cache cleared</string>
+    <string name="settings_section_sync">Background sync</string>
+    <string name="settings_sync_interval">Automatic sync interval</string>
+    <string name="settings_sync_15m">Every 15 minutes</string>
+    <string name="settings_sync_1h">Every hour</string>
+    <string name="settings_sync_6h">Every 6 hours</string>
+    <string name="settings_sync_manual">Manual only</string>
+    <string name="settings_wifi_only">Sync over Wi-Fi only</string>
+    <string name="settings_wifi_only_hint">When enabled, sync never uses mobile data</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme">Theme mode</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark AMOLED</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_about_version">Version %1$s</string>
+    <string name="settings_about_body">Xerife TeleDisco Mobile — a native Android take on the concept of turning Telegram into an unlimited storage drive. Every file lives in a private channel that only you control.</string>
+    <string name="settings_notifications_request">Allow notifications to see transfer progress</string>
+    <string name="settings_saved">Settings saved</string>
+    <string name="settings_credentials_saved">Credentials saved and encrypted</string>
+
+    <!-- Media -->
+    <string name="media_title">TeleDisco player</string>
+    <string name="media_player_error">Could not play this file, try downloading it first</string>
+    <string name="media_buffering">Streaming from Telegram…</string>
+    <string name="media_close">Close player</string>
+
+    <!-- Sync & background work -->
+    <string name="notification_channel_sync">Background sync</string>
+    <string name="notification_channel_sync_desc">Periodically syncs your files from private Telegram channels</string>
+    <string name="sync_notification_title">TeleDisco sync in progress</string>
+    <string name="sync_notification_text">Scanning private channels for new files</string>
+    <string name="sync_started">Sync started</string>
+    <string name="sync_completed">Sync finished: %1$s</string>
+    <string name="sync_new_files_found">%1$d new files indexed</string>
+    <string name="sync_no_new_files">No new files</string>
+    <string name="sync_wifi_only_skip">Sync skipped: connection is not Wi-Fi</string>
+    <string name="sync_flood_wait">Telegram rate limit: wait %1$d seconds</string>
+    <string name="upload_worker_title">Uploading new file</string>
+    <string name="upload_waiting_stable">Waiting for file size to settle…</string>
+
+    <!-- DocumentsProvider -->
+    <string name="provider_root_name">TeleDisco (Telegram Drive)</string>
+    <string name="provider_root_summary">Your unlimited cloud drive over your own Telegram account</string>
+    <string name="provider_root_document">TeleDisco Drive</string>
+    <string name="provider_pending_upload">Pending upload…</string>
+</resources>
