@@ -30,29 +30,27 @@ class StreamHandle internal constructor(
      */
     suspend fun readAt(offset: Long, buffer: ByteArray, bufferOffset: Int, length: Int): Int {
         if (offset >= sizeBytes) return -1
-        synchronized(lock) {
-            val requestedEnd = min(offset + length, sizeBytes)
-            var copied = 0
-            while (offset + copied < requestedEnd) {
-                val virtualPosition = offset + copied
-                val chunkIndex = locateChunk(virtualPosition)
-                val chunkStart = chunkStarts[chunkIndex]
-                val chunkSize = chunkSizes[chunkIndex]
-                val inChunkOffset = virtualPosition - chunkStart
-                val alignedOffset = inChunkOffset - (inChunkOffset % TdLibClientManager.READ_ALIGNMENT)
-                val data = ensureBlock(fileIds[chunkIndex], alignedOffset, chunkSize)
-                val blockRelative = (inChunkOffset - alignedOffset).toInt()
-                val available = data.size - blockRelative
-                if (available <= 0) throw TdException(0, "نطاق قراءة غير صالح داخل الملف")
-                val take = minOf(
-                    available.toLong(),
-                    requestedEnd - virtualPosition,
-                ).toInt()
-                System.arraycopy(data, blockRelative, buffer, bufferOffset + copied, take)
-                copied += take
-            }
-            return copied
+        val requestedEnd = min(offset + length, sizeBytes)
+        var copied = 0
+        while (offset + copied < requestedEnd) {
+            val virtualPosition = offset + copied
+            val chunkIndex = locateChunk(virtualPosition)
+            val chunkStart = chunkStarts[chunkIndex]
+            val chunkSize = chunkSizes[chunkIndex]
+            val inChunkOffset = virtualPosition - chunkStart
+            val alignedOffset = inChunkOffset - (inChunkOffset % TdLibClientManager.READ_ALIGNMENT)
+            val data = ensureBlock(fileIds[chunkIndex], alignedOffset, chunkSize)
+            val blockRelative = (inChunkOffset - alignedOffset).toInt()
+            val available = data.size - blockRelative
+            if (available <= 0) throw TdException(0, "نطاق قراءة غير صالح داخل الملف")
+            val take = minOf(
+                available.toLong(),
+                requestedEnd - virtualPosition,
+            ).toInt()
+            System.arraycopy(data, blockRelative, buffer, bufferOffset + copied, take)
+            copied += take
         }
+        return copied
     }
 
     fun close() {

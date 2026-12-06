@@ -27,6 +27,8 @@ class TelegramMediaDataSource @Inject constructor(
     private var bytesRemaining: Long = 0L
     private var opened: Boolean = false
 
+    override fun getUri(): android.net.Uri? = null
+
     override fun open(dataSpec: DataSpec): Long {
         val entryId = dataSpec.uri.lastPathSegment?.toLongOrNull()
             ?: throw java.io.IOException("Invalid TeleDisco media URI: ${dataSpec.uri}")

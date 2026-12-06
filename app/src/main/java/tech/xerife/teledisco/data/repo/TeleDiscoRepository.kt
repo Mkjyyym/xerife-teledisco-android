@@ -1,5 +1,6 @@
 package tech.xerife.teledisco.data.repo
 
+import tech.xerife.teledisco.di.ApplicationScope
 import android.content.Context
 import android.net.Uri
 import android.util.Log
@@ -29,6 +30,7 @@ import tech.xerife.teledisco.tdlib.MessageKind
 import tech.xerife.teledisco.tdlib.ParsedMessage
 import tech.xerife.teledisco.tdlib.TdException
 import tech.xerife.teledisco.tdlib.TdLibClientManager
+import tech.xerife.teledisco.tdlib.asRef
 import tech.xerife.teledisco.tdlib.parseMessage
 import tech.xerife.teledisco.util.FileType
 import tech.xerife.teledisco.util.Formatters
@@ -54,7 +56,7 @@ class TeleDiscoRepository @Inject constructor(
     private val engine: TransferEngine,
     private val settingsRepository: SettingsRepository,
     private val credentialsStore: EncryptedCredentialsStore,
-    private val applicationScope: CoroutineScope,
+    @ApplicationScope private val applicationScope: CoroutineScope,
 ) {
     private val folderDao: FolderDao = database.folderDao()
     private val fileDao: FileEntryDao = database.fileEntryDao()
@@ -114,7 +116,7 @@ class TeleDiscoRepository @Inject constructor(
     suspend fun renameFolder(folderId: Long, newName: String) = withContext(Dispatchers.IO) {
         folderDao.rename(folderId, newName)
         val folder = folderDao.getById(folderId) ?: return@withContext
-        runCatching { tdManager.sendAwait(TdApi.SetChatTitle(chatId = folder.chatId, title = newName)) }
+        runCatching { tdManager.sendAwait(TdApi.SetChatTitle(folder.chatId, newName)) }
     }
 
     /** Deletes a folder, its indexed files and their Telegram messages. */
@@ -123,7 +125,7 @@ class TeleDiscoRepository @Inject constructor(
         files.forEach { deleteFile(it.id) }
         val folder = folderDao.getById(folderId) ?: return@withContext
         if (!folder.isRoot) {
-            runCatching { tdManager.sendAwait(TdApi.DeleteChat(chatId = folder.chatId)) }
+            runCatching { tdManager.sendAwait(TdApi.DeleteChat(folder.chatId)) }
         }
         folderDao.delete(folderId)
     }
@@ -272,14 +274,14 @@ class TeleDiscoRepository @Inject constructor(
         if (entry.remoteChatId == 0L || entry.remoteMessageId == 0L) return@withContext null
         val message = tdManager.getMessage(entry.remoteChatId, entry.remoteMessageId)
         val thumbFile: TdApi.File? = when (val content = message.content) {
-            is TdApi.MessageDocument -> content.document.thumbnail?.photo
+            is TdApi.MessageDocument -> content.document.thumbnail?.file
             is TdApi.MessagePhoto -> content.photo.sizes.minByOrNull { it.width * it.height }?.photo
-            is TdApi.MessageVideo -> content.video.thumbnail?.photo
-            is TdApi.MessageAudio -> content.audio.albumCoverThumbnail?.photo
+            is TdApi.MessageVideo -> content.video.thumbnail?.file
+            is TdApi.MessageAudio -> content.audio.albumCoverThumbnail?.file
             else -> null
         }
         val fileId = thumbFile?.id ?: return@withContext null
-        tdManager.sendAwait(TdApi.DownloadFile(fileId = fileId, priority = 1, offset = 0, limit = 0))
+        tdManager.sendAwait(TdApi.DownloadFile(fileId, 1, 0L, 0L, false))
         val completed = tdManager.awaitFullDownload(fileId, thumbFile.asRef().sizeBytes, 30_000L)
             ?: return@withContext null
         val destination = cacheManager.allocateThumbnailFile("thumb_${entry.id}.jpg")

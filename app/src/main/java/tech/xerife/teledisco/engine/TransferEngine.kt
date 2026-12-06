@@ -144,7 +144,7 @@ class TransferEngine @Inject constructor(
                     sha256 = fullSha256,
                     chunkSize = ChunkManager.CHUNK_SIZE_BYTES,
                     chunks = uploadedChunks.map {
-                        ChunkManager.ChunkSpec(it.index, it.sizeBytes, it.sha256, it.messageId)
+                        ChunkManager.ChunkSpec(it.index, it.sizeBytes, it.sha256, it.remoteMessageId)
                     },
                 )
                 val manifestJson = ChunkManager.serializeManifest(manifest)
@@ -284,7 +284,7 @@ class TransferEngine @Inject constructor(
         try {
             if (!entry.isChunked) {
                 val fileId = resolveMainFileId(entry)
-                tdManager.sendAwait(TdApi.DownloadFile(fileId = fileId, priority = DOWNLOAD_PRIORITY, offset = 0, limit = 0))
+                tdManager.sendAwait(TdApi.DownloadFile(fileId, DOWNLOAD_PRIORITY, 0L, 0L, false))
                 val file = tdManager.awaitFullDownload(fileId, entry.sizeBytes, DOWNLOAD_TIMEOUT_MS)
                     ?: throw TdException(0, "انتهت مهلة التنزيل من Telegram")
                 File(file.local.path).copyTo(destination, overwrite = true)
@@ -297,7 +297,7 @@ class TransferEngine @Inject constructor(
                     for (chunk in chunks) {
                         transferBus.awaitWhilePaused(transferId)
                         tdManager.sendAwait(
-                            TdApi.DownloadFile(fileId = chunk.remoteFileId, priority = DOWNLOAD_PRIORITY, offset = 0, limit = 0),
+                            TdApi.DownloadFile(chunk.remoteFileId, DOWNLOAD_PRIORITY, 0L, 0L, false),
                         )
                         val file = tdManager.awaitFullDownload(chunk.remoteFileId, chunk.sizeBytes, DOWNLOAD_TIMEOUT_MS)
                             ?: throw TdException(0, "انتهت مهلة تنزيل الجزء ${chunk.index + 1}")
