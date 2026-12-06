@@ -36,12 +36,16 @@ import java.io.FileNotFoundException
  */
 class TeleDiscoDocumentsProvider : DocumentsProvider() {
 
+    override fun onCreate(): Boolean = true
+
     private val repository: TeleDiscoRepository by lazy {
         entryPoint().repository()
     }
     private val engine: TransferEngine by lazy {
         entryPoint().transferEngine()
     }
+
+    private fun ctx(): Context = requireNotNull(context) { "DocumentsProvider is not attached" }
 
     private fun entryPoint(): TeleDiscoProviderEntryPoint = EntryPointAccessors.fromApplication(
         context!!.applicationContext,
@@ -54,13 +58,13 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
 
     override fun queryRoots(projection: Array<out String>?): Cursor {
         val cursor = MatrixCursor(
-            projection ?: DocumentsContract.Root.PROJECTION,
+            projection ?: ROOT_PROJECTION,
         )
         cursor.newRow().apply {
             add(DocumentsContract.Root.COLUMN_ROOT_ID, ROOT_ID)
             add(DocumentsContract.Root.COLUMN_DOCUMENT_ID, DOC_ROOT)
-            add(DocumentsContract.Root.COLUMN_TITLE, context.getString(R.string.provider_root_name))
-            add(DocumentsContract.Root.COLUMN_SUMMARY, context.getString(R.string.provider_root_summary))
+            add(DocumentsContract.Root.COLUMN_TITLE, ctx().getString(R.string.provider_root_name))
+            add(DocumentsContract.Root.COLUMN_SUMMARY, ctx().getString(R.string.provider_root_summary))
             add(
                 DocumentsContract.Root.COLUMN_FLAGS,
                 DocumentsContract.Root.FLAG_SUPPORTS_IS_CHILD or
@@ -76,7 +80,7 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
     // -------------------------------------------------------------- documents
 
     override fun queryDocument(documentId: String, projection: Array<out String>?): Cursor {
-        val cursor = MatrixCursor(projection ?: DocumentsContract.Document.PROJECTION)
+        val cursor = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
         includeDocument(cursor, documentId) ?: throw FileNotFoundException("Unknown document: $documentId")
         return cursor
     }
@@ -86,7 +90,7 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
         projection: Array<out String>?,
         sortOrder: String?,
     ): Cursor {
-        val cursor = MatrixCursor(projection ?: DocumentsContract.Document.PROJECTION)
+        val cursor = MatrixCursor(projection ?: DOCUMENT_PROJECTION)
         runBlocking(ioDispatcher) {
             when (parentDocumentId) {
                 DOC_ROOT -> {
@@ -110,7 +114,7 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
         runBlocking(ioDispatcher) {
             when {
                 documentId == DOC_ROOT -> {
-                    includeFolderRow(cursor, documentId, context.getString(R.string.provider_root_document))
+                    includeFolderRow(cursor, documentId, ctx().getString(R.string.provider_root_document))
                     found = true
                 }
                 documentId.startsWith(FOLDER_PREFIX) -> {
@@ -170,7 +174,7 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
             add(DocumentsContract.Document.COLUMN_LAST_MODIFIED, entry.lastTouchedAt)
             add(DocumentsContract.Document.COLUMN_SIZE, size)
             if (isPending) {
-                add(DocumentsContract.Document.COLUMN_SUMMARY, context.getString(R.string.provider_pending_upload))
+                add(DocumentsContract.Document.COLUMN_SUMMARY, ctx().getString(R.string.provider_pending_upload))
             }
         }
     }
@@ -255,7 +259,7 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
 
     /** Empty staging source for provider-created (write-later) documents. */
     private suspend fun stageFromNothing(displayName: String, mimeType: String): android.net.Uri {
-        val uploadsDir = java.io.File(context.filesDir, "uploads").apply { mkdirs() }
+        val uploadsDir = java.io.File(ctx().filesDir, "uploads").apply { mkdirs() }
         val placeholder = java.io.File(uploadsDir, "saf_${java.util.UUID.randomUUID()}_$displayName")
         placeholder.createNewFile()
         return android.net.Uri.fromFile(placeholder)
@@ -263,12 +267,14 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
 
     // ----------------------------------------------------------- delete/rename
 
-    override fun deleteDocument(documentId: String) = runBlocking(ioDispatcher) {
-        when (documentId) {
-            DOC_ROOT -> throw UnsupportedOperationException("The TeleDisco drive root cannot be deleted")
-            else -> {
-                parseFileIdOrNull(documentId)?.let { repository.deleteFile(it) }
-                    ?: repository.deleteFolder(parseFolderId(documentId))
+    override fun deleteDocument(documentId: String) {
+        runBlocking(ioDispatcher) {
+            when (documentId) {
+                DOC_ROOT -> throw UnsupportedOperationException("The TeleDisco drive root cannot be deleted")
+                else -> {
+                    parseFileIdOrNull(documentId)?.let { repository.deleteFile(it) }
+                        ?: repository.deleteFolder(parseFolderId(documentId))
+                }
             }
         }
     }
@@ -323,6 +329,9 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
         documentId.removePrefix(FOLDER_PREFIX).toLongOrNull()
             ?.takeIf { documentId.startsWith(FOLDER_PREFIX) }
 
+    private fun parseFileId(documentId: String): Long =
+        parseFileIdOrNull(documentId) ?: throw FileNotFoundException("Unknown document: $documentId")
+
     private fun parseFileIdOrNull(documentId: String): Long? =
         documentId.removePrefix(FILE_PREFIX).toLongOrNull()
             ?.takeIf { documentId.startsWith(FILE_PREFIX) }
@@ -334,10 +343,29 @@ class TeleDiscoDocumentsProvider : DocumentsProvider() {
         private const val FOLDER_PREFIX = "f:"
         private const val FILE_PREFIX = "d:"
 
-        private const val FOLDER_FLAGS =
-            DocumentsContract.Document.FLAG_SUPPORTS_CREATE or
+        private val FOLDER_FLAGS =
+            DocumentsContract.Document.FLAG_DIR_SUPPORTS_CREATE or
                 DocumentsContract.Document.FLAG_SUPPORTS_DELETE or
                 DocumentsContract.Document.FLAG_SUPPORTS_RENAME
+
+        private val ROOT_PROJECTION = arrayOf(
+            DocumentsContract.Root.COLUMN_ROOT_ID,
+            DocumentsContract.Root.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Root.COLUMN_TITLE,
+            DocumentsContract.Root.COLUMN_SUMMARY,
+            DocumentsContract.Root.COLUMN_FLAGS,
+            DocumentsContract.Root.COLUMN_ICON,
+        )
+
+        private val DOCUMENT_PROJECTION = arrayOf(
+            DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+            DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+            DocumentsContract.Document.COLUMN_MIME_TYPE,
+            DocumentsContract.Document.COLUMN_FLAGS,
+            DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+            DocumentsContract.Document.COLUMN_SIZE,
+            DocumentsContract.Document.COLUMN_SUMMARY,
+        )
 
         private fun folderDocId(folderId: Long) = "$FOLDER_PREFIX$folderId"
         private fun fileDocId(fileEntryId: Long) = "$FILE_PREFIX$fileEntryId"
