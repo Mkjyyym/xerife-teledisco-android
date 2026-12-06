@@ -66,7 +66,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.delay
 import tech.xerife.teledisco.R
 import tech.xerife.teledisco.tdlib.AuthState
@@ -88,7 +88,7 @@ private enum class WizardStep { CREDENTIALS, CODE, PASSWORD }
 @Composable
 fun AuthWizardScreen(
     onAuthenticated: () -> Unit,
-    viewModel: AuthViewModel = viewModel(),
+    viewModel: AuthViewModel = hiltViewModel(),
 ) {
     val authState by viewModel.authState.collectAsState()
     val errorMessageRes by viewModel.errorMessage.collectAsState()
